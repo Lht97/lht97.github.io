@@ -1,0 +1,65 @@
+% Compile from cv/ with latexmk -lualatex cv.zh.tex.
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{0,102,204}
+\hypersetup{colorlinks=true,urlcolor=linkblue,pdftitle={李海天 · 个人简历},pdfauthor={李海天}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{1.1em}{\Large\bfseries #1}\par
+  \smallskip\hrule\medskip
+}
+\newcommand{\cventry}[2]{%
+  \noindent\begin{minipage}[t]{0.18\linewidth}
+    \raggedright\small\color{gray}#1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.80\linewidth}
+    \raggedright #2
+  \end{minipage}\par\smallskip
+}
+
+\begin{document}
+\begin{minipage}[c]{0.75\linewidth}
+  {\Huge\bfseries 李海天}\par\medskip
+  {\large 香港理工大学应用数学博士研究生}\par\medskip
+  \href{mailto:lhtian97@gmail.com}{lhtian97@gmail.com}\par
+  \href{https://lht97.github.io/zh/}{个人主页}\quad
+  \href{https://github.com/lht97}{GitHub}\quad
+  \href{https://www.linkedin.com/in/li-haitian/}{LinkedIn}
+\end{minipage}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \clip (0,0) circle (1.6cm);
+  \node[yshift=-0.4cm] at (0,0) {\includegraphics[width=3.4cm]{../static/img/li.jpg}};
+\end{tikzpicture}
+
+\cvsection{教育背景}
+\cventry{2021.09--2027.03\\（预计）}{%
+  \textbf{香港理工大学}\quad 应用数学博士研究生\par
+  研究方向：无导数优化，尤其是直接搜索方法。\par
+  导师：张在坤教授、陈小君教授。}
+\cventry{2019--2021}{\textbf{香港中文大学（深圳）}\quad 金融工程硕士}
+\cventry{2015--2019}{\textbf{吉林大学}\quad 数学与应用数学学士}
+
+\cvsection{学术报告（选）}
+\cventry{2024}{\textbf{分块直接搜索方法}（张在坤教授代为报告）\par
+  第25届国际数学规划研讨会（ISMP），加拿大蒙特利尔。}
+\cventry{2024}{\textbf{分块直接搜索方法}\par
+  第二届无导数优化研讨会（DFOS），意大利帕多瓦。}
+
+\cvsection{软件}
+\href{https://github.com/blockwise-direct-search/bds}{\textbf{BDS}}\quad
+采用分块直接搜索方法求解无约束优化问题的 MATLAB 软件包，无需导数信息。
+
+\cvsection{荣誉与奖励}
+\cventry{2026}{\textbf{最佳报告}\par
+  第一届优化算法软件与应用博士研究生前沿研讨会}
+\cventry{2024}{\textbf{中国运筹学会科学技术奖“运筹应用奖”}\par
+  作为团队成员获奖。团队开发了面向工业应用的数值优化求解器。}
+
+\cvsection{技能}
+\textbf{语言}\quad 普通话（母语）、英语（工作语言）\par
+\textbf{编程与工具}\quad MATLAB、Git、Linux
+\end{document}
