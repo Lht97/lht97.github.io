@@ -3,6 +3,24 @@ theme = "hugo-coder"
 defaultContentLanguage = "en"
 enableEmoji = true
 
+[[module.mounts]]
+source = "static"
+target = "static"
+
+[[module.mounts]]
+source = "cv"
+target = "static/cv"
+files = ["cv.pdf", "cv.zh.pdf"]
+
+# Keep previously shared resume URLs available.
+[[module.mounts]]
+source = "cv/cv.pdf"
+target = "static/documents/cv.pdf"
+
+[[module.mounts]]
+source = "cv/cv.zh.pdf"
+target = "static/zh/documents/cv.pdf"
+
 [pagination]
 pagerSize = 10
 
@@ -72,7 +90,8 @@ url = "talks/"
 [[languages.en.menu.main]]
 name = "Resume"
 weight = 4
-url = "documents/cv.pdf"
+url = "cv/cv.pdf"
+params.urlFunc = "relURL"
 
 [[languages.en.menu.main]]
 name = "Life"
@@ -108,7 +127,8 @@ url = "talks/"
 [[languages.zh.menu.main]]
 name = "简历"
 weight = 4
-url = "documents/cv.pdf"
+url = "cv/cv.zh.pdf"
+params.urlFunc = "relURL"
 
 [[languages.zh.menu.main]]
 name = "生活"
